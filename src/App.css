@@ -1,0 +1,852 @@
+:root {
+  --primary-color: #2563eb;
+  --primary-light: #3b82f6;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --border-color: #e5e7eb;
+  --today-color: #ef4444;
+  --selected-color: #10b981;
+  --error-color: #dc2626;
+  --success-color: #059669;
+  --warning-color: #d97706;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  padding: 20px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: relative;
+}
+
+.app-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.server-info {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.server-selector {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.server-option {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: monospace;
+  background-color: var(--bg-secondary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.server-option:hover {
+  background-color: var(--primary-light);
+  color: white;
+}
+
+.server-option.selected {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.connection-status {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 120px;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+
+.connection-status.unknown {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.connection-status.unknown text {
+  color: var(--text-secondary);
+}
+
+.connection-status.connected {
+  background-color: var(--success-color);
+}
+
+.connection-status.connected text {
+  color: white;
+}
+
+.connection-status.failed {
+  background-color: var(--error-color);
+}
+
+.connection-status.failed text {
+  color: white;
+}
+
+.connection-status:hover {
+  opacity: 0.8;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.nav-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav-button text {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-button:hover {
+  background-color: var(--primary-light);
+}
+
+.month-year {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 10px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 30px;
+}
+
+.calendar-day {
+  min-height: 50px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+.calendar-day:hover {
+  background-color: var(--bg-secondary);
+}
+
+.calendar-day.empty {
+  border: none;
+  cursor: default;
+}
+
+.calendar-day.today {
+  background-color: var(--today-color);
+}
+
+.calendar-day.today .day-number {
+  color: white;
+  font-weight: bold;
+}
+
+.calendar-day.selected {
+  background-color: var(--selected-color);
+  border-color: var(--selected-color);
+}
+
+.calendar-day.selected .day-number {
+  color: white;
+  font-weight: bold;
+}
+
+.day-number {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.event-indicator {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.event-count {
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.selected-date-section {
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.selected-date-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.selected-date-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.add-event-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.add-event-button text {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.add-event-button:hover {
+  background-color: var(--primary-light);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.help-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.help-button text {
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.help-button:hover {
+  background-color: var(--primary-color);
+}
+
+.mode-button {
+  padding: 8px 16px;
+  background-color: var(--bg-primary);
+  cursor: pointer;
+  border-right: 1px solid var(--border-color);
+}
+
+.mode-button:last-child {
+  border-right: none;
+}
+
+.mode-button.active {
+  background-color: var(--primary-color);
+}
+
+.mode-button text {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mode-button.active text {
+  color: white;
+}
+
+.mode-button:hover:not(.active) {
+  background-color: var(--bg-secondary);
+}
+
+.help-section {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.help-header {
+  background-color: var(--primary-color);
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.help-title {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.close-help {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.close-help text {
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.close-help:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.help-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.help-item {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.auth-section {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.input-display {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  min-height: 20px;
+}
+
+.input-display:hover {
+  border-color: var(--primary-color);
+  background-color: var(--bg-secondary);
+}
+
+.input-display text {
+  color: var(--text-secondary);
+}
+
+.input-display.active {
+  border-color: var(--primary-color);
+  background-color: var(--bg-secondary);
+  border-width: 2px;
+}
+
+.input-editor {
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 10px;
+  background-color: var(--bg-secondary);
+}
+
+.preset-buttons {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.preset-button {
+  padding: 4px 8px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.preset-button text {
+  color: var(--text-primary);
+  font-family: monospace;
+}
+
+.preset-button:hover {
+  background-color: var(--primary-color);
+}
+
+.preset-button:hover text {
+  color: white;
+}
+
+.preset-button.recommended {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.preset-button.recommended text {
+  color: white;
+  font-weight: 500;
+}
+
+.alphabet-grid,
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.control-button.small {
+  padding: 6px 8px;
+  font-size: 12px;
+  min-width: 30px;
+}
+
+.input-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  justify-content: center;
+}
+
+.control-button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: center;
+}
+
+.control-button.add {
+  background-color: var(--primary-color);
+}
+
+.control-button.add text {
+  color: white;
+}
+
+.control-button.delete {
+  background-color: var(--error-color);
+}
+
+.control-button.delete text {
+  color: white;
+  font-size: 16px;
+}
+
+.control-button.clear {
+  background-color: var(--warning-color);
+}
+
+.control-button.clear text {
+  color: white;
+  font-size: 12px;
+}
+
+.control-button:hover {
+  opacity: 0.8;
+}
+
+.input-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+
+.auth-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: all 0.2s;
+}
+
+.button.cancel {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+}
+
+.button.cancel text {
+  color: var(--text-secondary);
+}
+
+.button.save {
+  background-color: var(--success-color);
+}
+
+.button.save text {
+  color: white;
+}
+
+.auth-button {
+  background-color: var(--primary-color);
+}
+
+.auth-button text {
+  color: white;
+}
+
+.button:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.admin-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--success-color);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.admin-info text {
+  color: white;
+  font-size: 14px;
+}
+
+.logout-button {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.logout-button text {
+  color: white;
+  font-size: 12px;
+}
+
+.logout-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.calendar-selector {
+  margin-bottom: 20px;
+}
+
+.calendar-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calendar-option {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
+  cursor: pointer;
+}
+
+.calendar-option text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.calendar-option.selected {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.calendar-option.selected text {
+  color: white;
+  font-weight: 500;
+}
+
+.calendar-option:hover:not(.selected) {
+  background-color: var(--bg-secondary);
+}
+
+.error-message {
+  background-color: var(--error-color);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.error-message text {
+  color: white;
+  font-size: 14px;
+}
+
+.loading-message {
+  background-color: var(--warning-color);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.loading-message text {
+  color: white;
+  font-size: 14px;
+}
+
+.events-list {
+  min-height: 50px;
+}
+
+.no-events {
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+.event-item {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.event-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.event-time {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .app {
+    padding: 15px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .server-info {
+    order: -1;
+    text-align: center;
+  }
+
+  .server-selector {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-title {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .calendar-day {
+    min-height: 45px;
+  }
+
+  .day-number {
+    font-size: 14px;
+  }
+
+  .selected-date-section {
+    padding: 15px;
+  }
+
+  .calendar-options {
+    justify-content: center;
+  }
+
+  .header-controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mode-toggle {
+    align-self: center;
+  }
+
+  .input-controls {
+    flex-wrap: wrap;
+  }
+
+  .control-button {
+    flex: 1;
+    min-width: 60px;
+  }
+
+  .input-actions {
+    justify-content: center;
+  }
+
+  .auth-form {
+    gap: 20px;
+  }
+
+  .connection-status {
+    min-width: 100px;
+    font-size: 10px;
+  }
+
+  .preset-buttons {
+    justify-content: center;
+  }
+
+  .preset-button {
+    flex: 1;
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .alphabet-grid,
+  .number-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  .control-button.small {
+    padding: 4px 6px;
+    font-size: 11px;
+    min-width: 25px;
+  }
+}
